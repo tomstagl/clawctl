@@ -44,7 +44,7 @@ echo "  ok ($trace_line)"
 echo "→ redactor masks dt0c01"
 masked=$(printf 'leak: dt0c01.AAAAAAAAAAAAAAAAAAAAAAAAAAAA.BBBBBBBBBBBBBBBB\n' \
   | "$BIN" raw POST /v1/dummy --data @- 2>/dev/null || true)
-if echo "$masked" | grep -q 'dt0c01\.AAAAAAAA'; then
+if grep -q 'dt0c01\.AAAAAAAA' <<<"$masked"; then
   echo "FAIL: redactor did not mask dt0c01 leak" >&2
   exit 1
 fi

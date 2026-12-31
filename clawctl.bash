@@ -221,7 +221,7 @@ _validate_agent() {
     echo "warning: clawctl models cache unavailable, skipping slug validation for '$agent'" >&2
     return 0
   fi
-  if printf '%s\n' "$known" | grep -Fxq "$agent"; then return 0; fi
+  if grep -Fxq "$agent" <<<"$known"; then return 0; fi
   echo "clawctl: unknown agent '$agent'" >&2
   echo "valid agents:" >&2
   printf '%s\n' "$known" | awk '{print "  "$0}' >&2
